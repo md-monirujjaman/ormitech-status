@@ -18,6 +18,13 @@ The API probes five components every minute and keeps the results (table `status
 
 A day on the 90-day bar is marked when at least 3 minutes of it were affected. A day with no recorded probes is "No data".
 
+## Live, and light on the server
+
+- The open page asks `/api/status` (this site's own route) every 15 seconds while the tab is visible, and right away when you come back to it. Hidden tabs do not poll.
+- That route is cached for 15 seconds here and at the CDN, and the API caches for 15 seconds too, so the API and database see about one read per 15 seconds however many people are watching.
+- The "ms" under each component is how long the latest check took.
+- `/history` has two tabs: Incidents (stretches of at least 3 bad minutes, found from the recorded probes; ongoing ones are marked) and Uptime (a month calendar per component). Nothing is written by hand.
+
 ## Run
 
 ```bash

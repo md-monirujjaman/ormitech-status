@@ -3,12 +3,13 @@ import UptimeBar from "@/components/UptimeBar";
 import { STATES, formatUptime } from "@/lib/status";
 
 const ICONS = { operational: Check, degraded: AlertTriangle, outage: XCircle, maintenance: Wrench, no_data: Minus };
-const BADGES = { operational: "bg-[#3fb868]", degraded: "bg-[#f0b429]", outage: "bg-[#e5484d]", maintenance: "bg-[#3b82f6]", no_data: "bg-slate-300" };
+const BADGES = { operational: "bg-emerald-500", degraded: "bg-amber-500", outage: "bg-[#f20d45]", maintenance: "bg-indigo-500", no_data: "bg-slate-300" };
 
 export default function ComponentCard({ component }) {
   const state = STATES[component.state];
   const Icon = ICONS[component.state];
   const uptime = formatUptime(component.uptime);
+  const live = component.latencyMs !== null && component.latencyMs !== undefined;
 
   return (
     <li className="border-slate-200 p-5 sm:p-6 [&:not(:last-child)]:border-b md:[&:nth-child(odd)]:border-r md:[&:nth-last-child(-n+2):nth-child(odd)]:border-b-0 md:[&:nth-last-child(-n+1)]:border-b-0">
@@ -35,7 +36,13 @@ export default function ComponentCard({ component }) {
         <span className="shrink-0">Today</span>
       </div>
 
-      <p className={`mt-2 text-[12.5px] font-medium ${state.text}`}>{state.note}</p>
+      <div className="mt-2 flex items-center justify-between gap-3 text-[12.5px]">
+        <p className={`font-medium ${state.text}`}>{state.note}</p>
+        <p className="flex items-center gap-1.5 tabular-nums text-slate-500" title="How long the latest check took">
+          {live && <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${state.dot} motion-safe:animate-pulse`} />}
+          {live ? `${component.latencyMs} ms` : "– ms"}
+        </p>
+      </div>
     </li>
   );
 }
