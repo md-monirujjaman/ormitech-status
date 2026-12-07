@@ -60,7 +60,6 @@ export default function LiveStatus({ initial, hero }) {
   const unavailable = !status;
   const banner = unavailable ? { title: "Status is temporarily unavailable", className: "bg-slate-600" } : stale ? { title: "Reconnecting… the information below may be out of date", className: "bg-slate-600" } : BANNERS[status.overall];
   const Icon = unavailable || stale ? AlertTriangle : ICONS[status.overall];
-  const seconds = status && now !== null ? Math.max(0, Math.round((now - new Date(status.generatedAt).getTime()) / 1000)) : 0;
   const back = expectedBack(status?.maintenance?.expectedBackAt);
 
   return (
@@ -93,9 +92,6 @@ export default function LiveStatus({ initial, hero }) {
             Uptime over the past {status?.historyDays ?? 90} days.{" "}
             <Link href="/history?tab=uptime" className="text-[#0969da] hover:underline">
               View historical uptime.
-            </Link>{" "}
-            <Link href="/history" className="text-[#0969da] hover:underline">
-              Incident history.
             </Link>
           </p>
         </div>
@@ -111,14 +107,11 @@ export default function LiveStatus({ initial, hero }) {
                 <ComponentCard key={component.id} component={component} />
               ))}
             </ul>
-            <p className="mt-2 flex items-center gap-1.5 text-[12px] text-slate-400" aria-live="off">
-              <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${stale ? "bg-slate-300" : "bg-emerald-500 motion-safe:animate-pulse"}`} />
-              {stale ? "Not updating right now" : `Live · updated ${seconds < 5 ? "just now" : `${seconds}s ago`}`}
-            </p>
           </>
         )}
 
-        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px] text-slate-500" aria-label="Legend">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px] text-slate-500" aria-label="Legend">
           {[
             ["Operational", "bg-emerald-500"],
             ["Degraded", "bg-amber-500"],
@@ -132,6 +125,10 @@ export default function LiveStatus({ initial, hero }) {
             </li>
           ))}
         </ul>
+        <Link href="/history" className="text-[13px] font-medium text-[#0969da] hover:underline">
+          Incident history &rsaquo;
+        </Link>
+        </div>
       </div>
     </>
   );
