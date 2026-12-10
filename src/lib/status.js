@@ -28,7 +28,7 @@ export const INCIDENT_KINDS = {
 // Cached for 15 seconds on this server, so any number of visitors costs the API one request per 15 seconds.
 export async function getStatus() {
   try {
-    const response = await fetch(`${apiUrl}/api/v1/status`, { next: { revalidate: 15 }, signal: AbortSignal.timeout(8000) });
+    const response = await fetch(`${apiUrl}/api/v1/status`, { next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) });
     if (!response.ok) return { error: true };
     const body = await response.json();
     return body?.data?.components ? { status: body.data } : { error: true };
