@@ -7,10 +7,10 @@ import ComponentCard from "@/components/ComponentCard";
 import { BANNERS } from "@/lib/status";
 
 const ICONS = { operational: Check, degraded: AlertTriangle, outage: XCircle, maintenance: Wrench, no_data: Minus };
-// The checks run once a minute, so asking more often only repeats the same answer.
-const POLL_MS = 60000;
+// The API probes every 10 seconds, so the page asks every 10 seconds and the latency and state follow it.
+const POLL_MS = 10000;
 // After this long without a good answer the page stops claiming to be current.
-const STALE_MS = 150000;
+const STALE_MS = 60000;
 
 function expectedBack(value) {
   if (!value) return null;
@@ -18,7 +18,7 @@ function expectedBack(value) {
   return Number.isNaN(date.getTime()) ? null : `${date.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dhaka" })} (Dhaka time)`;
 }
 
-// The live part of the page: it takes the server-rendered status as its start, then asks again once a minute while the tab is visible,
+// The live part of the page: it takes the server-rendered status as its start, then asks again every 10 seconds while the tab is visible,
 // and straight away when the tab comes back. Hidden tabs do not poll, so an abandoned tab costs nothing.
 export default function LiveStatus({ initial, hero }) {
   const [status, setStatus] = useState(initial);

@@ -6,5 +6,5 @@ import { getStatus } from "@/lib/status";
 export async function GET() {
   const { status, error } = await getStatus();
   if (error) return NextResponse.json({ error: true }, { status: 503, headers: { "Cache-Control": "no-store" } });
-  return NextResponse.json(status, { headers: { "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=60" } });
+  return NextResponse.json(status, { headers: { "Cache-Control": "public, max-age=5, s-maxage=10, stale-while-revalidate=10" } });
 }
