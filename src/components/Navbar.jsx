@@ -17,7 +17,7 @@ export default function Navbar() {
     <header className={`${interTight.className} fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl`}>
       <div className="container-x flex h-16 items-center justify-between gap-4">
         <a href={siteUrl} aria-label="OrmiTech home" className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
-          <Image src="/images/ormitech-logo.webp" alt="OrmiTech IT" width={150} height={75} className="h-10 w-auto object-contain" priority />
+          <Image src="/images/ormitech-logo.webp" alt="OrmiTech IT" width={210} height={29} className="h-7 w-auto object-contain" priority />
         </a>
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
           {links.map(([label, href]) => (
